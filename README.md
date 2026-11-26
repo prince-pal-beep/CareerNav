@@ -54,21 +54,8 @@ Requirements: JDK 17, Maven 3.9+, MySQL 8, Tomcat 9 (not 10+).
 
 Default admin (created on first start): `admin@careernav.com` / `Admin@123` — change it right away.
 
-## Deploy with Docker (Render, Railway, ...)
-The `Dockerfile` builds the WAR and serves it at the site root. Set these environment variables on the host (they override `db.properties`):
-
-- `DB_URL` e.g. `jdbc:mysql://HOST:PORT/DBNAME?useSSL=true&serverTimezone=UTC`
-- `DB_USER`
-- `DB_PASSWORD`
-- `PORT` = `8080`
 
 ## Security
 Salted PBKDF2 password hashes · prepared statements · session-fixation protection · HTTP-only cookies · role-based URL filters · escaped output · validated uploads served with a fixed content type.
 
 
-## Added features (report version)
-- Employer: company profile (`/employer/profile`), candidate search (`/employer/candidates`), edit/delete own jobs (`/employer/edit-job`).
-- Admin: edit careers and skills (Edit button on the Careers and Skills pages).
-- All users: Feedback page (`/feedback`).
-- Plain-Java unit tests for the business logic: `src/test/java/com/careernav/UnitTests.java`
-  (`java -cp target/classes:target/test-classes com.careernav.UnitTests`).
